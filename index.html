@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice App</title>
+  </head>
+  <body>
+    <main id="app" class=" flex flex-col h-screen">
+      <!-- Header -->
+      <header class="mb-5">
+        <div class="container mx-auto">
+          <div class="py-2">
+            <h1 class="font-san font-bold text-3xl">KK Invoice</h1>
+            <p class="text-stone-500">Invoice App For Shp</p>
+          </div>
+        </div>
+      </header>
+      <!-- product list -->
+      <section class="">
+       <div class="container mx-auto mb-5 block print:hidden">
+        <form class="" id="createRecordForm">
+          <div class=" bg-blue-50 shadow  p-5 rounded-lg grid grid-cols-4 gap-3">
+            <div class="col-span-2">
+               
+<form class="max-w-sm mx-auto">
+  <label for="countries" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray">Select an products</label>
+  <select required id="productSelect" name="product-select" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 ">
+    <option value="">Choose a product</option>
+   
+  </select>
+</form>
+
+            </div>
+            <div class="col-span-1">
+               
+              <div>
+                <label for="first_name" class="block mb-2 text-sm font-medium text-stone-800 dark:text-gray">Your Quantity</label>
+                <input type="number" name="qunatity" id="quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="" required />
+            </div>
+  
+
+            </div>
+            <div class="col-span-1">
+              <button type="submit" class="w-full h-full  text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">Add Record</button>
+            </div>
+          </div>
+        </form>
+       </div>
+       <div class="container mx-auto">
+          
+
+<div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+  <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr>
+              <th scope="col" class="px-6 py-3">
+                  Product name
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Price
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Quantity
+              </th>
+              <th scope="col" class="px-6 py-3">
+                  Cost
+              </th>
+              <th scope="col" class="px-6 py-3 table-cell print:hidden">
+                  Action
+              </th>
+          </tr>
+      </thead>
+      <tbody id="recordGroup">
+        <tr class="hidden last:table-row odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
+          <th scope="row" colspan="5" class="px-6 py-4 text-center font-medium text-gray-900 whitespace-nowrap dark:text-white">
+              There is no record yet 
+          </th>
+         
+        
+      </tr>
+         
+         
+    <tfoot>
+      <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
+      <th scope="row" colspan="3" class="px-6 py-4 text-end font-medium text-gray-900 whitespace-nowrap dark:text-white">
+          Total 
+      </th>
+      <td id="recordTotal"  class="px-6 py-4 text-start">
+          
+      </td>
+      <td class="px-6 py-4 table-cell print:hidden "> 
+    </td>
+    
+  </tr>
+  <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
+    <th scope="row" colspan="3" class="px-6 py-4 text-end font-medium text-gray-900 whitespace-nowrap dark:text-white">
+        Tax 
+    </th>
+    <td id="recordTax" class="px-6 py-4 text-start">
+        
+    </td>
+    <td class="px-6 py-4"> 
+  </td>
+  
+</tr>
+  <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
+    <th scope="row" colspan="3" class="px-6 py-4 text-end font-medium text-gray-900 whitespace-nowrap dark:text-white">
+        Net TOTAL 
+    </th>
+    <td id="recordNetTotal" class="px-6 py-4 text-start">
+        
+    </td>
+    <td class="px-6 py-4 table-cell print:hidden"> 
+  </td>
+  
+</tr>
+    </tfoot>
+      </tbody>
+  </table>
+</div>
+<p class="mt-5 hidden print:block">Thank You</p>
+
+
+       </div>
+      </section>
+      <!-- MangeInventorySlideBar -->
+      <section id="productSidebar" class="fixed z-50 right-0 w-[400px] h-screen bg-white translate-x-full shadow">
+        <div class="p-4">
+          
+          <div class="flex justify-between items-center mb-5">
+            <div class="">
+              <h1 class="font-san font-bold text-3xl">Mangae Inventory</h1>
+              <p class="text-stone-500">Avaliable Items</p>
+             </div>
+             <button id="closeSidebarBtn"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 pointer-events-none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+            </button>
+          </div>
+          <div class="flex flex-col gap-3" id="productGroup">
+           
+           
+          </div>
+          <div class="p-3 bg-blue-50  rounded-lg mt-5">
+            <form action="" id="productCreateForm">
+              <div class="grid gap-3 grid-cols-3 grid-rows-2">
+                <div class="col-span-3">
+                  <div>
+                    <label for="first_name" class="block mb-2 text-sm font-medium text-stone-800 dark:text-gray">New Product Name</label>
+                    <input type="text" id="newProductName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="" required />
+                </div>
+                </div>
+                <div class="col-span-2">  <div>
+                  <label for="first_name" class="block mb-2 text-sm font-medium text-stone-800 dark:text-gray">New Product Price</label>
+                  <input type="number" id="newProductPrice" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="" required />
+              </div></div>
+                <div class="col-span-1">
+                  <button type="button" id="addNewProductBtn" class="w-full h-full  text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">Add</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+         
+      </section>
+      <!-- footer -->
+      <footer class="mt-auto">
+        <div class="container mx-auto py-2">
+          <div class="flex print:hidden justify-end gap-3">
+
+            <button type="button" id="mangaeInventoryBtn" class="py-2.5 px-5 me-2 mb-2 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Manage Inventory</button>
+             <button type="button" id="checkOut" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Check Out</button>
+
+
+          </div>
+        </div>
+      </footer>
+      <!-- template.. -->
+       <template id="productCardTemplate">
+        <div  class="product-card border rounded-lg p-3 flex justify-between">
+          <h3 class="product-name">Apple</h3>
+          <p class="product-price">500mmk</p>
+        </div>
+       
+       </template>
+       <template id="recordRowTemplate">
+        <tr class="record-row odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200 group">
+          <th scope="row" class="record-product-name px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+              Apple 
+          </th>
+          <td class="record-product-price px-6 py-4">
+              500
+          </td>
+          <td class=" px-6 py-4 ">
+            <button class="active:scale-90 hidden group-hover:inline-block quantity-sub border p-0.5 border-blue-500 text-blue-500 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-2 pointer-events-none ">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+            </svg>
+            </button>
+             <span class="record-quantity">0</span>
+             <button class="active:scale-90 hidden group-hover:inline-block quantity-add border p-0.5 border-blue-500 text-blue-500 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-2 pointer-events-none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            </button>
+          </td>
+          <td class="record-cost px-6 py-4">
+              1500
+          </td>
+          <td class="px-6 py-4 table-cell print:hidden">
+              <button class="record-remove font-medium text-blue-600 dark:text-blue-500 hover:underline">Remove</button>
+          </td>
+      </tr>
+     
+       </template>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
